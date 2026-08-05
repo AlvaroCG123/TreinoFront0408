@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Convidado {
+  id            Int     @id @default(autoincrement())
+  nome_completo String
+  email         String  @unique
+  telefone      String
+  criado_em     String
+  checkin       Boolean @default(false)
+  checkin_em    String?
+  mesa_id       Int?
+  mesa          Mesa?   @relation(fields: [mesa_id], references: [id])
+}
+
+model Usuario {
+  id            Int    @id @default(autoincrement())
+  nome_completo String
+  email         String @unique
+  senha         String
+  cargo         Cargo
+  criado_em     String
+}
+
+model Mesa {
+  id             Int         @id @default(autoincrement())
+  lotacao_maxima Int         @default(6)
+  convidados     Convidado[]
+}
+
+enum Cargo {
+  CERIMONIALISTA
+  ADMIN
+}
